@@ -1,57 +1,88 @@
 import os
 import time
+import sys
+from datetime import datetime
 
-def clear():
-    os.system('clear')
+# --- KONFIGURASI ---
+BASE_DIR = os.path.expanduser("~/NEXORA_TOOL")
+REAL_KEY = "SUPERADMINSHESRO"
+GAME_PATH = "/sdcard/Android/data/com.pubg.krmobile/files/UE4Game/ShadowTrackerExtra/ShadowTrackerExtra/Saved"
+LOG_PATH = os.path.join(GAME_PATH, "Logs")
+PAK_PATH = os.path.join(GAME_PATH, "Paks")
+
+# Warna
+CYAN, BLUE, GREEN, WHITE, RED, YELLOW, RESET = '\033[96m', '\033[94m', '\033[92m', '\033[97m', '\033[91m', '\033[93m', '\033[0m'
 
 def banner():
-    print("\033[96m")
-    print("N   N  EEEE  X   X  OOOO  RRRR   AAAA")
-    print("NN  N  E      X X  O    O R   R  A  A")
-    print("N N N  EEEE    X   O    O RRRR   AAAA")
-    print("N  NN  E      X X  O    O R R    A  A")
-    print("N   N  EEEE  X   X  OOOO  R  R   A  A")
-    print("\033[92m      WELCOME TO NEXORA MODS PROJECT V1.0")
-    print("\033[97m---------------------------------------------------")
-    print("\033[93mOwner : \033[92mShesro Ginoga")
-    print("\033[97m---------------------------------------------------")
+    os.system('clear')
+    # Ambil Waktu Real-time
+    now = datetime.now()
+    tgl = now.strftime("%d-%m-%Y")
+    jam = now.strftime("%H:%M:%S")
+    
+    print(f"{CYAN}  ┌────────────────────────────────────────────────────────┐")
+    print(f"{CYAN}  │{BLUE}  ███╗   ██╗███████╗██╗  ██╗ ██████╗ ██████╗  █████╗ {CYAN}   │")
+    print(f"{CYAN}  │{BLUE}  ████╗  ██║██╔════╝╚██╗██╔╝██╔═══██╗██╔══██╗██╔══██╗{CYAN}   │")
+    print(f"{CYAN}  │{BLUE}  ██╔██╗ ██║█████╗   ╚███╔╝ ██║   ██║██████╔╝███████║{CYAN}   │")
+    print(f"{CYAN}  │{BLUE}  ██║╚██╗██║██╔══╝   ██╔██╗ ██║   ██║██╔══██╗██╔══██║{CYAN}   │")
+    print(f"{CYAN}  │{BLUE}  ██║ ╚████║███████╗██╔╝ ██╗╚██████╔╝██║  ██║██║  ██║{CYAN}   │")
+    print(f"{CYAN}  │{BLUE}  ╚═╝  ╚═══╝╚══════╝╚═╝  ╚═╝ ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝{CYAN}   │")
+    print(f"{CYAN}  ├────────────────────────────────────────────────────────┤")
+    print(f"{CYAN}  │{WHITE} OWNER   : {YELLOW}Shesro Ginoga{CYAN}         {WHITE}SERVER : {GREEN}ONLINE ●{CYAN}      │")
+    print(f"{CYAN}  │{WHITE} CHANNEL : {YELLOW}@NEXORAMods{CYAN}           {WHITE}STATUS : {GREEN}PREMIUM{CYAN}       │")
+    print(f"{CYAN}  │{WHITE} DATE    : {WHITE}{tgl}{CYAN}            {WHITE}TIME   : {WHITE}{jam}{CYAN}         │")
+    print(f"{CYAN}  └────────────────────────────────────────────────────────┘")
 
-def menu():
-    clear()
+def fungsi_compile():
     banner()
-    print("\033[94m[1] \033[97mREPACK OBB (.pak)")
-    print("\033[94m[2] \033[97mMODDING ESP (AIDE)")
-    print("\033[94m[3] \033[97mCLEAN PROJECT FOLDER")
-    print("\033[91m[0] \033[97mEXIT")
-    print("\033[97m---------------------------------------------------")
-    
-    choice = input("\033[93mPilih Menu > \033[97m")
-    
-    if choice == '1':
-        print("\033[92m[*] Menyiapkan proses Repack OBB...")
-        time.sleep(2)
-        # Nanti kita isi perintah repack di sini
-        input("\n\033[93mTekan Enter untuk kembali...")
-        menu()
-    elif choice == '2':
-        print("\033[92m[*] Membuka Workspace ESP (C++)...")
-        time.sleep(2)
-        input("\n\033[93mTekan Enter untuk kembali...")
-        menu()
-    elif choice == '3':
-        print("\033[91m[*] Membersihkan file sampah...")
-        time.sleep(2)
-        print("\033[92m[+] Berhasil dibersihkan!")
-        time.sleep(1)
-        menu()
-    elif choice == '0':
-        print("\033[96mSampai jumpa, Shesro!")
-        exit()
+    print(f"\n{WHITE}   [ 主 ] MODULE: AUTO COMPILER C++")
+    print(f"{BLUE}   ──────────────────────────────────────────")
+    if os.path.exists(f"{BASE_DIR}/hook.cpp"):
+        print(f"{YELLOW}   [*] Compiling hook.cpp to libNEXORA.so...")
+        cmd = f"clang++ -shared -fPIC -static-libstdc++ -llog -O3 {BASE_DIR}/hook.cpp -o {BASE_DIR}/libNEXORA.so"
+        res = os.system(cmd)
+        if res == 0:
+            print(f"{GREEN}   [ ✔ ] SUCCESS! Library Created.")
+        else:
+            print(f"{RED}   [ ✘ ] COMPILER ERROR!")
     else:
-        print("\033[91m[!] Pilihan salah!")
-        time.sleep(1)
-        menu()
+        print(f"{RED}   [ ✘ ] hook.cpp Missing!")
+    input(f"\n{WHITE}   Press Enter to back...")
+
+def dashboard():
+    while True:
+        banner()
+        print(f"\n   {CYAN}01 ❯{WHITE} REPACK SYSTEM       {CYAN}05 ❯{WHITE} UNLOCK PAKS")
+        print(f"   {CYAN}02 ❯{WHITE} AUTO INJECT PAK     {CYAN}06 ❯{WHITE} FPS OPTIMIZER")
+        print(f"   {CYAN}03 ❯{WHITE} BYPASS SECURITY     {GREEN}07 ❯{WHITE} COMPILE HOOK.CPP")
+        print(f"   {CYAN}04 ❯{WHITE} CLEAN GAME LOGS     {RED}00 ❯{WHITE} EXIT TOOL")
+        print(f"{BLUE}   ──────────────────────────────────────────")
+        c = input(f"\n{YELLOW}   NEXORA_PRO @ USER:~$ {RESET}")
+        
+        if c == '7' or c == '07': fungsi_compile()
+        elif c == '6' or c == '06':
+             os.system(f"rm -rf {LOG_PATH}/*")
+             print(f"{GREEN}   [ ✔ ] Lag Cleared!{RESET}"); time.sleep(1)
+        elif c == '4' or c == '04':
+             os.system(f"rm -rf {LOG_PATH}/*")
+             print(f"{GREEN}   [ ✔ ] Logs Cleared!{RESET}"); time.sleep(1)
+        elif c == '3' or c == '03':
+             os.system(f"chmod 555 {PAK_PATH}")
+             print(f"{GREEN}   [ ✔ ] Bypass Active!{RESET}"); time.sleep(1)
+        elif c == '5' or c == '05':
+             os.system(f"chmod 777 {PAK_PATH}")
+             print(f"{GREEN}   [ ✔ ] Paks Unlocked!{RESET}"); time.sleep(1)
+        elif c == '0' or c == '00': sys.exit()
+        else: print(f"{YELLOW}   Invalid Option!{RESET}"); time.sleep(1)
 
 if __name__ == "__main__":
-    menu()
-
+    banner()
+    # LOGIN SYSTEM
+    key = input(f"\n{YELLOW}   ENTER ACCESS KEY » {RESET}").strip().upper()
+    if key == REAL_KEY:
+        print(f"{GREEN}   [ ✔ ] ACCESS GRANTED!{RESET}")
+        time.sleep(1)
+        dashboard()
+    else:
+        print(f"{RED}   [ ✘ ] WRONG KEY! Contact @NEXORAMods{RESET}")
+        sys.exit()

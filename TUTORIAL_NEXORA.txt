@@ -1,0 +1,29 @@
+==========================================
+    TUTORIAL PENGGUNAAN NEXORA TOOL v1.0
+==========================================
+Owner: Shesro Ginoga
+
+[ CARA MASUK KE TOOL ]
+1. Buka Termux
+2. Ketik: cd ~/NEXORA_PROJECT
+3. Ketik: python nexora_pro.py
+
+[ FUNGSI MENU ]
+Menu 1 (REPACK OBB):
+- Otomatis membuat folder struktur PUBG Lite.
+- Lokasi folder: NEXORA_OUT/ShooterGame/Content/Paks
+- Masukkan file .uasset yang sudah diedit HEX-nya ke folder tersebut.
+- Tekan Enter di Termux untuk membungkus jadi file .pak
+
+Menu 2 (MODDING ESP):
+- Tempat menyimpan kodingan C++ untuk AIDE.
+
+Menu 3 (CLEAN PROJECT):
+- Menghapus folder NEXORA_OUT jika sudah selesai agar memori HP lega.
+
+[ TIPS MT MANAGER ]
+- Semua file kamu ada di folder:
+  /data/data/com.termux/files/home/NEXORA_PROJECT
+- Gunakan fitur "Bookmark" di MT Manager ke folder ini agar cepat.
+
+==========================================
